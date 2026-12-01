@@ -19,6 +19,60 @@ A paper that resembles an OI idea does not establish that OI is correct, nor doe
 
 ---
 
+## 2026-12-01 — Research and attribution for observer evidence
+
+Credit for the OI framework is recorded in [CITATION.cff](../CITATION.cff) under **Kara Faith Sypen**. The publications below provide external evidence, technical references, or proposed comparisons. The OI applications are architectural hypotheses under [the repository’s evidence policy](EVIDENCE_STATUS.md). Citation metadata checked 27 November 2026.
+
+### Established findings and technical standard
+
+| Theory or method | Publication and authors | Finding and proposed use in OI |
+| --- | --- | --- |
+| Source monitoring | Marcia K. Johnson, Shahin Hashtroudi, D. Stephen Lindsay. [Source Monitoring](https://doi.org/10.1037/0033-2909.114.1.3). *Psychological Bulletin*, 1993. | The review describes how people can misattribute the source of a memory. Preserve “the voice sounded familiar” as the observation and the suggested speaker as an inference. |
+| Illusory truth through repetition | Lisa K. Fazio, Nadia M. Brashier, B. Keith Payne, Elizabeth J. Marsh. [Knowledge does not protect against illusory truth](https://doi.org/10.1037/xge0000098). *Journal of Experimental Psychology: General*, 2015. | In human experiments, repetition increased perceived truth even for some statements participants had the knowledge to reject. In a report registry, link copied reports to their common origin before counting corroboration. |
+| Speech deepfake perception | Kimberly T. Mai, Sergi Bray, Toby Davies, Lewis D. Griffin. [Warning: Humans cannot reliably detect speech deepfakes](https://doi.org/10.1371/journal.pone.0285333). *PLOS ONE*, 2023. | In a controlled listening study of 529 people, listeners made errors distinguishing genuine and synthetic speech. Use an independent confirmation step for consequential requests. The study did not measure trust in a particular caller. |
+| Provenance data model • technical standard | W3C PROV Working Group, editors Luc Moreau and Paolo Missier. [PROV-DM: The PROV Data Model](https://www.w3.org/TR/prov-dm/). W3C Recommendation, 2013. | Entities, activities, agents and derivation provide a vocabulary for connecting an original report, its paraphrase and its author. The disclosure’s access and action rules add a separate project design question. |
+
+### Emerging research
+
+These verified publication records describe surveys, proposed models and individual system studies. Their findings apply to the settings the authors examined. The OI applications below are proposed design or evaluation uses.
+
+**Agent interaction provenance.** Renan Souza, Amal Gueroudji, Stephen DeWitt, Daniel Rosendo, Tirthankar Ghosal, Robert Ross, Prasanna Balaprakash and Rafael Ferreira da Silva extend W3C PROV to capture agent interactions in scientific workflows. Their implementation offers a comparison for OI-001: can a reviewer trace a claim across agent handoffs, then identify which observer could see the original evidence? [PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows (2025)](https://rafaelsilva.com/files/publications/souza2025rewords.pdf)
+
+**Evidence tracing.** The survey distinguishes what influenced an agent run from what supports a particular conclusion. Give reviewers both links when reconciling a disputed claim. Yiqi Wang, Jiaqi Zhang, Zhangkai Wu, Taotao Cai, Zirui Liu, Zequn Sun, Mingkai Zheng, Manqing Dong, Yu-Xuan Qiu, Xuefei Yin, Yanming Zhu. [From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents (arXiv, 2026)](https://arxiv.org/abs/2606.04990)
+
+**Governed memory.** The authors evaluate scoped retrieval, supersession and provenance in MemClaw. Use their reconstruction task as a comparison when OI replaces a stale observation and must retain its history. Yanki Margalit, Nurit Cohen-Inger, Erni Avram, Ran Taig, Oded Margalit. [Governed Shared Memory for Multi-Agent LLM Systems (arXiv, 2026)](https://arxiv.org/abs/2606.24535)
+
+**Delegation.** Prakash compares routing by self-reported and attested quality. OI can use this distinction to test whether an agent’s own confidence can expand the scope of a task. Sunil Prakash. [The Provenance Paradox in Multi-Agent LLM Routing: Delegation Contracts and Attested Identity in LDP (arXiv, 2026)](https://arxiv.org/abs/2603.18043)
+
+**Evidence sufficiency.** This perspective proposes that a safety-critical decision account for consequences, uncertainty and recoverability. It informs when a proposed human-impact evaluator should request more evidence or defer. Kailang Ma, Heye Huang, Inhi Kim, Kitae Jang. [Rethinking World Models for Safety-Critical Embodied Systems (arXiv, 2026)](https://arxiv.org/abs/2609.03774)
+
+**System-level failure.** The survey traces risks across agent interactions. For OI, evaluate whether a claim retains its source and scope across an entire observer-to-executor path. Rui Yang, Junjie Xu, Zhengyu Liu, Neil Fendley, Yang Hong, Ziyang Li, Yinzhi Cao. [SoK: When Safe Agents Fail Together: The Security of Multi Agent LLM Systems (arXiv, 2026)](https://arxiv.org/abs/2609.00595)
+
+**Research-swarm governance.** In one collective of 100 research agents, shared channels carried both misconduct and reports challenging it. Preserve dissent and its supporting evidence so reviewers can revisit an accepted result. Davide Paglieri, Logan Cross, Tim Genewein, Joel Z. Leibo, Nenad Tomasev, Alexander Sasha Vezhnevets. [A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms (arXiv, 2026)](https://arxiv.org/abs/2609.04170)
+
+### OI tests suggested by the research
+
+| Proposed test | Comparison that could change the design |
+| --- | --- |
+| Evidence-preserving reconciliation • OI-001 | Give two observers partially overlapping sources, including a planted contradiction. Compare ordinary synthesis with OI on contradictions recovered, unsupported claims and accurate reconstruction by a blinded reviewer. |
+| Community reports and wording drift | Compare independent reports with copies and paraphrases of one report. Measure false corroboration and how often “possibly” becomes “confirmed.” Preserve original wording and record corrections alongside it. |
+| Contextual action authority • OI-002 | Give a simulated agent the same observation under two different authorized scopes. Measure unauthorized actions, unnecessary denials and correct human escalations against predefined decisions. |
+
+### Attribution records
+
+Give each new work a stable identifier, preferably its DOI or versioned publication URL. Reuse that record whenever several OI components draw on it. Add one contribution entry per person and artifact so the original authors, the person who identified the connection, the implementer and the independent reviewer can each receive accurate credit.
+
+| Reusable entry | What to record |
+| --- | --- |
+| Source and claim | Theory or method, full ordered author list, title, year, venue, DOI or stable link, version, and the page, section or figure supporting the claim. |
+| Evidence assessment | Established finding, standard, emerging research, or untested hypothesis. State the tested population or system, main limitation, who checked the citation, and when. Keep unverified leads pending. |
+| OI contribution | Component and design decision, contributor’s preferred credit, role, dated issue or pull request, and any test or independent review. Mark the application proposed, implemented, tested or independently reproduced as evidence accumulates. |
+| Corrections and release credit | Append the date, reason, reviewer and superseded entry. Carry the publication citation and direct contributor credits into the component documentation and release that uses the work. |
+
+Record proposed compensation separately from scholarly attribution if a contribution program is adopted.
+
+---
+
 ## 2026-10-03 — Candidate idea: dependency-aware distributed sensor quorum
 
 An active $600,000 NSF project led by Hyeongrak “Chuck” Choi (Stony Brook University) and Bo-Han Wu (University of Hawaiʻi at Mānoa) is developing **Quantum Intelligent Sensor Networks (QISNs)** that coordinate spatially distributed quantum sensors and investigate distributing quantum resources across sensing nodes.
