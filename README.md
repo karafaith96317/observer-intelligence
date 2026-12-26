@@ -41,6 +41,10 @@ PIIE applies OI's observer-independence and provenance principles to the prospec
 
 See `projects/prospective-independent-idea-emergence/README.md`.
 
+### Equitable Authority and Anti-Exploitation Doctrine (proposed)
+
+The [EAAD governance extension](docs/equitable-authority-anti-exploitation.md) defines evidence-bounded review of consent, resource scope, delegation, contributor protection, privacy, dissent and conflicts of interest. The synthetic checklist is advisory only and does not alter or grant runtime execution authority.
+
 ## Living evidence integration
 
 External research that materially supports, challenges, duplicates, or suggests a test of OI is maintained in `docs/research-findings-log.md`. Entries should preserve publication status, source, OI connection, evidence boundary, and research consequence so that later similarities are not retroactively treated as proof.
